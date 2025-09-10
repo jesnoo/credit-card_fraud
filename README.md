@@ -1,43 +1,74 @@
-# Credit Card Fraud Detection 
+# Credit Card Fraud Detection  
 
-## Problem statement 
+## 📌 Problem Statement  
+The objective of this project is to develop a machine learning model capable of detecting fraudulent credit card transactions.  
 
-The problem statement chosen for this project is to predict fraudulent credit card transactions with the help of machine learning models.
+We will be working with a dataset created through a collaboration between **Worldline** and the **Machine Learning Group (MLG)**. The dataset is available on [Kaggle](https://www.kaggle.com/mlg-ulb/creditcardfraud) and contains **284,807 transactions**, of which only **492 are fraudulent**. Because fraud cases represent less than 0.2% of the data, the dataset is **heavily imbalanced** and requires special handling before building models.  
 
-In this project, we will analyse customer-level data which has been collected and analysed during a research collaboration of Worldline and the Machine Learning Group. 
+---
 
-The dataset is taken from the [Kaggle Website](https://www.kaggle.com/mlg-ulb/creditcardfraud) website and it has a total of 2,84,807 transactions, out of which 492 are fraudulent. Since the dataset is highly imbalanced, so it needs to be handled before model building.
+## 💼 Business Problem Overview  
+For banks and financial institutions, retaining profitable customers is a top priority. However, fraud poses a major risk—not just in terms of financial losses, but also by damaging customer trust and the bank’s reputation.  
 
-## Business Problem Overview
+According to the [Nilson Report](https://nilsonreport.com/upload/content_promo/The_Nilson_Report_Issue_1164.pdf), global card fraud losses were projected to reach **$30 billion by 2020**. With the rapid growth of online payments and digital transactions, fraudsters are constantly finding new ways to exploit systems.  
 
-For many banks, retaining high profitable customers is the number one business goal. Banking fraud, however, poses a significant threat to this goal for different banks. In terms of substantial financial losses, trust and credibility, this is a concerning issue to both banks and customers alike.
+To tackle this, machine learning has become an essential tool. Automated fraud detection models help reduce:  
+- Time-consuming manual reviews  
+- Chargebacks and penalty fees  
+- False rejections of genuine transactions  
 
-It has been estimated by [Nilson report](https://nilsonreport.com/upload/content_promo/The_Nilson_Report_Issue_1164.pdf) that by 2020 the banking frauds would account to $30 billion worldwide. With the rise in digital payment channels, the number of fraudulent transactions is also increasing with new and different ways. 
+---
 
-In the banking industry, credit card fraud detection using machine learning is not just a trend but a necessity for them to put proactive monitoring and fraud prevention mechanisms in place. Machine learning is helping these institutions to reduce time-consuming manual reviews, costly chargebacks and fees, and denials of legitimate transactions.
+## 🔎 Understanding Fraud  
+Credit card fraud refers to unauthorized use of cardholder information for financial gain. One of the most common methods is **skimming**, where fraudsters copy the data stored on a card’s magnetic strip. Other common techniques include:  
+- Modifying or tampering with valid cards  
+- Creating counterfeit cards  
+- Using stolen or lost cards  
+- Deceptive telemarketing practices  
 
-## Understanding and Defining Fraud
+---
 
-Credit card fraud is any dishonest act and behaviour to obtain information without the proper authorization from the account holder for financial gain. Among different ways of frauds, Skimming is the most common one, which is the way of duplicating of information located on the magnetic strip of the card.  Apart from this, the other ways are:
+## 📊 Dataset Description  
+The dataset consists of transactions carried out by European cardholders over two days in **September 2013**.  
 
-- Manipulation/alteration of genuine cards
-- Creation of counterfeit cards
-- Stolen/lost credit cards
-- Fraudulent telemarketing 
+- **Total transactions:** 284,807  
+- **Fraudulent transactions:** 492 (≈0.172%)  
+- **Features:**  
+  - Most features (V1–V28) are **principal components** obtained using PCA to protect sensitive information.  
+  - `Time`: Seconds elapsed between the first transaction and the current transaction.  
+  - `Amount`: Transaction amount.  
+  - `Class`: Target variable (1 = Fraud, 0 = Legitimate).  
 
-## Data Dictionary
+Due to confidentiality, raw features were transformed using **PCA**, but they still carry enough information for modeling.  
 
-The dataset can be download using this [link](https://www.kaggle.com/mlg-ulb/creditcardfraud)
+---
 
-The data set includes credit card transactions made by European cardholders over a period of two days in September 2013. Out of a total of 2,84,807 transactions, 492 were fraudulent. This data set is highly unbalanced, with the positive class (frauds) accounting for 0.172% of the total transactions. The data set has also been modified with Principal Component Analysis (PCA) to maintain confidentiality. Apart from ‘time’ and ‘amount’, all the other features (V1, V2, V3, up to V28) are the principal components obtained using PCA. The feature 'time' contains the seconds elapsed between the first transaction in the data set and the subsequent transactions. The feature 'amount' is the transaction amount. The feature 'class' represents class labelling, and it takes the value 1 in cases of fraud and 0 in others.
+## 🛠️ Project Pipeline  
 
+1. **Data Understanding**  
+   - Load and explore the dataset.  
+   - Identify important features for model training.  
 
-## Project Pipeline
+2. **Exploratory Data Analysis (EDA)**  
+   - Perform univariate and bivariate analysis.  
+   - Check for skewness or anomalies in the data.  
+   - Handle class imbalance issues.  
 
-The project pipeline can be briefly summarized in the following four steps:
+3. **Train/Test Split**  
+   - Split data into training and testing sets.  
+   - Use **k-fold cross-validation** to ensure balanced representation of fraud cases in each fold.  
 
-- **Data Understanding:** Here, we need to load the data and understand the features present in it. This would help us choose the features that we will need for your final model.
-- **Exploratory data analytics (EDA):** Normally, in this step, we need to perform univariate and bivariate analyses of the data, followed by feature transformations, if necessary. For the current data set, because Gaussian variables are used, we do not need to perform Z-scaling. However, you can check if there is any skewness in the data and try to mitigate it, as it might cause problems during the model-building phase.
-- **Train/Test Split:** Now we are familiar with the train/test split, which we can perform in order to check the performance of our models with unseen data. Here, for validation, we can use the k-fold cross-validation method. We need to choose an appropriate k value so that the minority class is correctly represented in the test folds.
-- **Model-Building/Hyperparameter Tuning:** This is the final step at which we can try different models and fine-tune their hyperparameters until we get the desired level of performance on the given dataset. We should try and see if we get a better model by the various sampling techniques.
-- **Model Evaluation:** We need to evaluate the models using appropriate evaluation metrics. Note that since the data is imbalanced it is is more important to identify which are fraudulent transactions accurately than the non-fraudulent. We need to choose an appropriate evaluation metric which reflects this business goal.
+4. **Model Building & Hyperparameter Tuning**  
+   - Train multiple machine learning models.  
+   - Experiment with different resampling techniques (e.g., **SMOTE, undersampling, oversampling**) to address class imbalance.  
+   - Optimize hyperparameters for best performance.  
+
+5. **Model Evaluation**  
+   - Since the dataset is imbalanced, accuracy alone is not sufficient.  
+   - Use metrics such as **Precision, Recall, F1-Score, and ROC-AUC** to evaluate models.  
+   - Focus on minimizing false negatives (i.e., missing fraud cases).  
+
+---
+
+## ✅ Key Takeaway  
+Fraud detection is not just about achieving high accuracy but about **correctly identifying rare fraudulent transactions** while minimizing disruption for genuine customers. This project demonstrates how machine learning can be applied to solve this real-world challenge effectively.  
